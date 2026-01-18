@@ -1,0 +1,56 @@
+{
+  "name": "appeverlast",
+  "version": "0.1.0",
+  "description": "The voice - Next.js + Electron desktop voice-to-text + AI enrichment",
+  "author": "Sakhr Aljendi",
+  "private": true,
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "node scripts/dev.cjs",
+    "build": "next build",
+    "build:standalone": "node scripts/build-standalone.cjs",
+    "start": "next start",
+    "lint": "next lint",
+    "electron": "node scripts/electron.cjs",
+    "license:generate": "node scripts/generate-license.cjs",
+    "dist": "node scripts/clean-dist.cjs && npm run build:standalone && electron-builder"
+  },
+  "dependencies": {
+    "concurrently": "^9.1.2",
+    "next": "^14.2.3",
+    "openai": "^4.52.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "wait-on": "^7.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.4",
+    "@types/react-dom": "^18.3.0",
+    "electron": "^30.0.6",
+    "electron-builder": "^24.13.3",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "^14.2.3",
+    "typescript": "^5.5.4"
+  },
+  "build": {
+    "appId": "com.sakhraljendi.thevoice",
+    "productName": "The voice",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": ".next/standalone",
+        "to": "standalone"
+      }
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  }
+}
